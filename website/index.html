@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hernández Remodeling & More</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #1a6fbe;
+      --navy: #1a2d5a;
+      --light-blue: #4a9fd4;
+      --gold: #d4a843;
+      --dark: #1a1a2e;
+      --green: #2d7a4f;
+      --light-green: #4caf7d;
+      --white: #ffffff;
+      --gray: #f4f6fa;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: #333; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 64px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.4);
+    }
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      color: var(--white); font-size: 1.1rem; letter-spacing: .5px;
+    }
+    .nav-logo span { color: var(--gold); }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul a {
+      color: rgba(255,255,255,.85); text-decoration: none;
+      font-size: .9rem; font-weight: 600; letter-spacing: .5px;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy) !important;
+      padding: 8px 20px; border-radius: 4px;
+    }
+    .nav-cta:hover { background: #c49a38 !important; color: var(--navy) !important; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a4a8a 50%, var(--blue) 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 24px 60px;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; max-width: 700px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212,168,67,.2); border: 1px solid var(--gold);
+      color: var(--gold); font-size: .8rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 20px; margin-bottom: 24px;
+    }
+    .hero-content h1 {
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: var(--white); line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero-content h1 span { color: var(--gold); }
+    .hero-content p {
+      color: rgba(255,255,255,.8); font-size: 1.1rem;
+      line-height: 1.7; margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: .95rem; padding: 14px 32px; border-radius: 4px;
+      text-decoration: none; letter-spacing: .5px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: #c49a38; transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.6); color: var(--white);
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: .95rem; padding: 14px 32px; border-radius: 4px;
+      text-decoration: none; letter-spacing: .5px;
+      transition: border-color .2s, transform .15s;
+    }
+    .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 40px; justify-content: center;
+      margin-top: 60px; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: 2rem; color: var(--gold);
+    }
+    .stat-label { color: rgba(255,255,255,.65); font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 90px 24px; }
+    .section-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--navy);
+      line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub { color: #666; font-size: 1rem; line-height: 1.7; max-width: 560px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--gray); }
+    .services-header { text-align: center; margin-bottom: 56px; }
+    .services-header .section-sub { margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white); border-radius: 12px;
+      padding: 36px 24px; text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s;
+      border-top: 4px solid var(--blue);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+    .service-icon {
+      width: 56px; height: 56px; margin: 0 auto 18px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+    .service-card h3 {
+      font-family: 'Montserrat', sans-serif; font-weight: 700;
+      font-size: 1rem; color: var(--navy);
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--white); }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      border-radius: 16px; height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .about-hex {
+      width: 200px; height: 220px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: rgba(255,255,255,.12);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-hex-inner {
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      color: var(--white); font-size: 1.1rem; text-align: center; line-height: 1.4;
+    }
+    .about-hex-inner span { color: var(--gold); display: block; font-size: 2.5rem; }
+    .about-badge {
+      position: absolute; bottom: 28px; right: 28px;
+      background: var(--gold); color: var(--navy);
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      padding: 14px 20px; border-radius: 10px; text-align: center;
+    }
+    .about-badge .big { font-size: 2rem; display: block; }
+    .about-badge .small { font-size: .7rem; letter-spacing: 1px; text-transform: uppercase; }
+    .about-text .section-sub { margin-bottom: 32px; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .check-list li {
+      display: flex; align-items: center; gap: 12px;
+      color: #444; font-size: .95rem;
+    }
+    .check-list li::before {
+      content: '✓';
+      width: 24px; height: 24px; min-width: 24px;
+      background: linear-gradient(135deg, var(--blue), var(--navy));
+      color: white; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 700;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a4a8a 100%);
+      text-align: center;
+    }
+    #contact .section-label { color: var(--gold); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-sub { color: rgba(255,255,255,.75); margin: 0 auto 48px; }
+    .contact-cards {
+      display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+    }
+    .contact-card {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(10px);
+      border-radius: 12px; padding: 32px 40px;
+      text-align: center; min-width: 220px;
+    }
+    .contact-card .c-icon { font-size: 2rem; margin-bottom: 12px; }
+    .contact-card .c-label {
+      color: rgba(255,255,255,.6); font-size: .75rem;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .contact-card .c-value {
+      color: var(--white); font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+    }
+    .contact-card .c-sub { color: var(--gold); font-size: .8rem; margin-top: 4px; }
+
+    /* ─── BUSINESS CARDS SECTION ─── */
+    #cards-section { background: #eef2f7; }
+    .cards-header { text-align: center; margin-bottom: 56px; }
+    .bc-versions {
+      display: flex; flex-direction: column; gap: 80px;
+    }
+    .bc-version-label {
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: .85rem; letter-spacing: 2px; text-transform: uppercase;
+      color: #888; margin-bottom: 20px; text-align: center;
+    }
+
+    /* ── CARD VERSION 1: Original Blue (Refined) ── */
+    .card-v1 {
+      width: 700px; height: 390px; margin: 0 auto;
+      border-radius: 14px; overflow: hidden;
+      display: flex;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      font-family: 'Montserrat', sans-serif;
+    }
+    .cv1-left {
+      width: 320px; min-width: 320px;
+      background: linear-gradient(160deg, #1a2d5a 0%, #1a6fbe 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%);
+      padding-right: 30px;
+    }
+    .cv1-hex {
+      width: 170px; height: 190px;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cv1-hex-inner { text-align: center; }
+    .cv1-hex-inner .cv1-name {
+      color: #fff; font-weight: 800; font-size: .95rem; line-height: 1.3;
+    }
+    .cv1-hex-inner .cv1-sub { color: var(--gold); font-size: .65rem; font-weight: 600; letter-spacing: 1px; }
+    .cv1-right {
+      flex: 1;
+      background: linear-gradient(135deg, #1e8fdb 0%, #1a6fbe 100%);
+      padding: 36px 32px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .cv1-services-title {
+      color: var(--white); font-weight: 800; font-size: .9rem;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .cv1-services {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px;
+      margin-bottom: 24px;
+    }
+    .cv1-services span {
+      color: rgba(255,255,255,.9); font-size: .78rem; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .cv1-services span::before { content: '●'; color: var(--gold); font-size: .5rem; }
+    .cv1-phones { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 16px; }
+    .cv1-phones span { color: rgba(255,255,255,.95); font-size: .82rem; font-weight: 600; }
+    .cv1-phones .en { color: var(--gold); font-style: italic; }
+
+    /* ── CARD VERSION 2: Dark Gold ── */
+    .card-v2 {
+      width: 700px; height: 390px; margin: 0 auto;
+      border-radius: 14px; overflow: hidden;
+      background: #111827;
+      display: flex;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      font-family: 'Montserrat', sans-serif;
+      position: relative;
+    }
+    .cv2-accent {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 5px;
+      background: linear-gradient(90deg, var(--gold), #f0c060, var(--gold));
+    }
+    .cv2-left {
+      width: 300px; min-width: 300px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border-right: 1px solid rgba(255,255,255,.08);
+      padding: 40px;
+    }
+    .cv2-logo-ring {
+      width: 130px; height: 130px; border-radius: 50%;
+      border: 3px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      background: rgba(212,168,67,.08);
+    }
+    .cv2-logo-inner { text-align: center; }
+    .cv2-logo-inner .cv2-h { color: var(--gold); font-size: 2.5rem; font-weight: 800; line-height: 1; }
+    .cv2-logo-inner .cv2-r { color: rgba(255,255,255,.5); font-size: .5rem; letter-spacing: 2px; text-transform: uppercase; }
+    .cv2-company { color: var(--white); font-weight: 800; font-size: 1rem; text-align: center; line-height: 1.4; }
+    .cv2-tagline { color: var(--gold); font-size: .65rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+    .cv2-right {
+      flex: 1; padding: 44px 36px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cv2-services-label { color: var(--gold); font-size: .65rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
+    .cv2-services-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .cv2-services-grid span {
+      color: rgba(255,255,255,.75); font-size: .75rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cv2-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+    .cv2-contact { }
+    .cv2-divider { width: 40px; height: 2px; background: var(--gold); margin-bottom: 14px; }
+    .cv2-phone { color: rgba(255,255,255,.9); font-size: .85rem; font-weight: 700; margin-bottom: 4px; }
+    .cv2-phone-sub { color: rgba(255,255,255,.4); font-size: .7rem; }
+
+    /* ── CARD VERSION 3: Clean White/Green ── */
+    .card-v3 {
+      width: 700px; height: 390px; margin: 0 auto;
+      border-radius: 14px; overflow: hidden;
+      background: var(--white);
+      display: flex;
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+      font-family: 'Montserrat', sans-serif;
+    }
+    .cv3-left {
+      width: 280px; min-width: 280px;
+      background: linear-gradient(160deg, #1a4a2a 0%, var(--green) 60%, var(--light-green) 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 36px 28px; position: relative; overflow: hidden;
+    }
+    .cv3-left::after {
+      content: '';
+      position: absolute; bottom: -40px; right: -40px;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: rgba(255,255,255,.07);
+    }
+    .cv3-left::before {
+      content: '';
+      position: absolute; top: -30px; left: -30px;
+      width: 100px; height: 100px; border-radius: 50%;
+      background: rgba(255,255,255,.05);
+    }
+    .cv3-icon-wrap {
+      width: 70px; height: 70px; border-radius: 14px;
+      background: rgba(255,255,255,.18);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; font-size: 2rem; position: relative; z-index: 1;
+    }
+    .cv3-name {
+      color: var(--white); font-weight: 800; font-size: 1.1rem;
+      text-align: center; line-height: 1.3; position: relative; z-index: 1;
+    }
+    .cv3-name span { color: rgba(255,255,255,.65); font-size: .7rem; font-weight: 600; display: block; letter-spacing: 1px; margin-top: 6px; }
+    .cv3-right {
+      flex: 1; padding: 38px 36px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--white);
+    }
+    .cv3-services-label {
+      font-size: .65rem; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--green); margin-bottom: 14px;
+    }
+    .cv3-services-wrap {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .cv3-services-wrap span {
+      color: #444; font-size: .76rem; font-weight: 600;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .cv3-sq { width: 6px; height: 6px; background: var(--green); border-radius: 1px; flex-shrink: 0; }
+    .cv3-contact { border-top: 1px solid #eee; padding-top: 20px; }
+    .cv3-phone { color: #222; font-size: .88rem; font-weight: 700; margin-bottom: 4px; }
+    .cv3-phone-sub { color: var(--green); font-size: .72rem; font-weight: 600; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0d1a33; padding: 40px 24px;
+      text-align: center; color: rgba(255,255,255,.45);
+      font-size: .85rem;
+    }
+    footer strong { color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual { height: 260px; }
+      .card-v1, .card-v2, .card-v3 { width: 100%; height: auto; flex-direction: column; }
+      .cv1-left, .cv2-left, .cv3-left { width: 100%; min-width: unset; clip-path: none; padding: 32px; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Hernández <span>Remodeling</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#cards-section">Business Cards</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Houston's Trusted Remodeling Experts</div>
+    <h1>Quality Work You Can <span>Trust</span></h1>
+    <p>From air conditioning to full remodels — Hernández Remodeling & More brings craftsmanship and reliability to every job, big or small.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Projects Done</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Services</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-sub">We handle it all — from AC repairs to full fencing, we bring skilled trades under one roof so you don't have to call three different contractors.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">❄️</div>
+        <h3>Air Conditioning</h3>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Plumbing</h3>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Siding</h3>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Painting</h3>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🟫</div>
+        <h3>Tile</h3>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪚</div>
+        <h3>Framing</h3>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪵</div>
+        <h3>Fences</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="about-hex">
+          <div class="about-hex-inner">
+            <span>HR</span>
+            Hernández<br/>Remodeling
+          </div>
+        </div>
+        <div class="about-badge">
+          <span class="big">10+</span>
+          <span class="small">Years of Trust</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">Built on Hard Work & Honest Service</h2>
+        <p class="section-sub">Hernández Remodeling & More has been serving the Houston area with quality craftsmanship and transparent pricing. We treat every home like our own.</p>
+        <ul class="check-list">
+          <li>Licensed, insured, and fully bonded</li>
+          <li>Bilingual service — English & Spanish</li>
+          <li>Free estimates on all projects</li>
+          <li>Competitive pricing, no hidden fees</li>
+          <li>Serving all of the greater Houston area</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS CARDS -->
+<section id="cards-section">
+  <div class="container">
+    <div class="cards-header">
+      <div class="section-label">Brand Materials</div>
+      <h2 class="section-title">Business Card Versions</h2>
+      <p class="section-sub" style="margin:0 auto">Three design directions — choose the one that fits your brand personality best.</p>
+    </div>
+
+    <div class="bc-versions">
+
+      <!-- Version 1 -->
+      <div>
+        <div class="bc-version-label">Version 1 — Classic Blue (Refined Original)</div>
+        <div class="card-v1">
+          <div class="cv1-left">
+            <div class="cv1-hex">
+              <div class="cv1-hex-inner">
+                <div class="cv1-name">Hernández<br/>Remodeling<br/>& More</div>
+              </div>
+            </div>
+          </div>
+          <div class="cv1-right">
+            <div class="cv1-services-title">Services:</div>
+            <div class="cv1-services">
+              <span>Air Conditioning</span>
+              <span>Plumbing</span>
+              <span>Siding</span>
+              <span>Painting</span>
+              <span>Tile</span>
+              <span>Framing</span>
+              <span>Fences</span>
+            </div>
+            <div class="cv1-phones">
+              <span>📞 832-607-3254</span>
+              <span>📞 713-828-9431 <em class="en">English</em></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Version 2 -->
+      <div>
+        <div class="bc-version-label">Version 2 — Dark & Gold (Premium)</div>
+        <div class="card-v2">
+          <div class="cv2-accent"></div>
+          <div class="cv2-left">
+            <div class="cv2-logo-ring">
+              <div class="cv2-logo-inner">
+                <div class="cv2-h">H</div>
+                <div class="cv2-r">Remodeling</div>
+              </div>
+            </div>
+            <div class="cv2-company">Hernández<br/>Remodeling<br/>& More</div>
+            <div class="cv2-tagline">Houston, TX</div>
+          </div>
+          <div class="cv2-right">
+            <div>
+              <div class="cv2-services-label">Our Services</div>
+              <div class="cv2-services-grid">
+                <span><div class="cv2-dot"></div>Air Conditioning</span>
+                <span><div class="cv2-dot"></div>Plumbing</span>
+                <span><div class="cv2-dot"></div>Siding</span>
+                <span><div class="cv2-dot"></div>Painting</span>
+                <span><div class="cv2-dot"></div>Tile</span>
+                <span><div class="cv2-dot"></div>Framing</span>
+                <span><div class="cv2-dot"></div>Fences</span>
+              </div>
+            </div>
+            <div class="cv2-contact">
+              <div class="cv2-divider"></div>
+              <div class="cv2-phone">832-607-3254</div>
+              <div class="cv2-phone-sub">Spanish Line</div>
+              <div class="cv2-phone" style="margin-top:10px">713-828-9431</div>
+              <div class="cv2-phone-sub">English Line</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Version 3 -->
+      <div>
+        <div class="bc-version-label">Version 3 — Clean White & Green (Fresh/Modern)</div>
+        <div class="card-v3">
+          <div class="cv3-left">
+            <div class="cv3-icon-wrap">🏠</div>
+            <div class="cv3-name">
+              Hernández<br/>Remodeling<br/>& More
+              <span>Quality You Can Trust</span>
+            </div>
+          </div>
+          <div class="cv3-right">
+            <div>
+              <div class="cv3-services-label">Services Offered</div>
+              <div class="cv3-services-wrap">
+                <span><div class="cv3-sq"></div>Air Conditioning</span>
+                <span><div class="cv3-sq"></div>Plumbing</span>
+                <span><div class="cv3-sq"></div>Siding</span>
+                <span><div class="cv3-sq"></div>Painting</span>
+                <span><div class="cv3-sq"></div>Tile</span>
+                <span><div class="cv3-sq"></div>Framing</span>
+                <span><div class="cv3-sq"></div>Fences</span>
+              </div>
+            </div>
+            <div class="cv3-contact">
+              <div class="cv3-phone">📞 832-607-3254</div>
+              <div class="cv3-phone-sub">Spanish · Español</div>
+              <div class="cv3-phone" style="margin-top:10px">📞 713-828-9431</div>
+              <div class="cv3-phone-sub" style="color:#555">English</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Reach Out</div>
+    <h2 class="section-title">Ready to Start Your Project?</h2>
+    <p class="section-sub">Call us today for a free estimate. We serve Houston and surrounding areas — bilingual service available.</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="c-icon">📞</div>
+        <div class="c-label">Spanish Line</div>
+        <div class="c-value">832-607-3254</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">📞</div>
+        <div class="c-label">English Line</div>
+        <div class="c-value">713-828-9431</div>
+        <div class="c-sub">English</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">📍</div>
+        <div class="c-label">Service Area</div>
+        <div class="c-value">Houston, TX</div>
+        <div class="c-sub">& Surrounding Areas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <strong>Hernández Remodeling & More</strong>. All rights reserved. Houston, TX.</p>
+</footer>
+
+</body>
+</html>
